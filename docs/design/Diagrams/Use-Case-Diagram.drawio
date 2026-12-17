@@ -1,0 +1,152 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net">
+  <diagram id="psscm-uc" name="Use Case Diagram">
+    <mxGraphModel dx="1200" dy="900" grid="1" gridSize="10" page="1" pageScale="1" pageWidth="1240" pageHeight="920" background="#ffffff">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="boundary" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#334155;strokeWidth=1.6;" vertex="1" parent="1">
+          <mxGeometry x="145" y="50" width="950" height="750" as="geometry" />
+        </mxCell>
+        <mxCell id="aa0" value="" style="html=1;rounded=0;endArrow=none;endFill=0;strokeColor=#64748B;strokeWidth=1.2;exitX=1;exitY=0.22;entryX=0;entryY=0.5;" edge="1" parent="1" source="admin" target="login">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="sa0" value="" style="html=1;rounded=0;endArrow=none;endFill=0;strokeColor=#64748B;strokeWidth=1.2;exitX=0;exitY=0.22;entryX=1;entryY=0.5;" edge="1" parent="1" source="student" target="login">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="aa1" value="" style="html=1;rounded=0;endArrow=none;endFill=0;strokeColor=#64748B;strokeWidth=1.2;exitX=1;exitY=0.22;entryX=0;entryY=0.5;" edge="1" parent="1" source="admin" target="recover">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="sa1" value="" style="html=1;rounded=0;endArrow=none;endFill=0;strokeColor=#64748B;strokeWidth=1.2;exitX=0;exitY=0.22;entryX=1;entryY=0.5;" edge="1" parent="1" source="student" target="recover">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="aa2" value="" style="html=1;rounded=0;endArrow=none;endFill=0;strokeColor=#64748B;strokeWidth=1.2;exitX=1;exitY=0.22;entryX=0;entryY=0.5;" edge="1" parent="1" source="admin" target="temp">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="sa2" value="" style="html=1;rounded=0;endArrow=none;endFill=0;strokeColor=#64748B;strokeWidth=1.2;exitX=0;exitY=0.22;entryX=1;entryY=0.5;" edge="1" parent="1" source="student" target="temp">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="aa3" value="" style="html=1;rounded=0;endArrow=none;endFill=0;strokeColor=#64748B;strokeWidth=1.2;exitX=1;exitY=0.22;entryX=0;entryY=0.5;" edge="1" parent="1" source="admin" target="profile">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="sa3" value="" style="html=1;rounded=0;endArrow=none;endFill=0;strokeColor=#64748B;strokeWidth=1.2;exitX=0;exitY=0.22;entryX=1;entryY=0.5;" edge="1" parent="1" source="student" target="profile">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ad0" value="" style="html=1;rounded=0;endArrow=none;endFill=0;strokeColor=#64748B;strokeWidth=1.2;exitX=1;exitY=0.55;entryX=0;entryY=0.5;" edge="1" parent="1" source="admin" target="intake">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ad1" value="" style="html=1;rounded=0;endArrow=none;endFill=0;strokeColor=#64748B;strokeWidth=1.2;exitX=1;exitY=0.55;entryX=0;entryY=0.5;" edge="1" parent="1" source="admin" target="batch">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ad2" value="" style="html=1;rounded=0;endArrow=none;endFill=0;strokeColor=#64748B;strokeWidth=1.2;exitX=1;exitY=0.55;entryX=0;entryY=0.5;" edge="1" parent="1" source="admin" target="students">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ad3" value="" style="html=1;rounded=0;endArrow=none;endFill=0;strokeColor=#64748B;strokeWidth=1.2;exitX=1;exitY=0.55;entryX=0;entryY=0.5;" edge="1" parent="1" source="admin" target="classes">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ad4" value="" style="html=1;rounded=0;endArrow=none;endFill=0;strokeColor=#64748B;strokeWidth=1.2;exitX=1;exitY=0.55;entryX=0;entryY=0.5;" edge="1" parent="1" source="admin" target="attendance">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ad5" value="" style="html=1;rounded=0;endArrow=none;endFill=0;strokeColor=#64748B;strokeWidth=1.2;exitX=1;exitY=0.55;entryX=0;entryY=0.5;" edge="1" parent="1" source="admin" target="report">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ad6" value="" style="html=1;rounded=0;endArrow=none;endFill=0;strokeColor=#64748B;strokeWidth=1.2;exitX=1;exitY=0.55;entryX=0;entryY=0.5;" edge="1" parent="1" source="admin" target="review">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ad7" value="" style="html=1;rounded=0;endArrow=none;endFill=0;strokeColor=#64748B;strokeWidth=1.2;exitX=1;exitY=0.55;entryX=0;entryY=0.5;" edge="1" parent="1" source="admin" target="images">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="st0" value="" style="html=1;rounded=0;endArrow=none;endFill=0;strokeColor=#64748B;strokeWidth=1.2;exitX=0;exitY=0.55;entryX=1;entryY=0.5;" edge="1" parent="1" source="student" target="own">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="st1" value="" style="html=1;rounded=0;endArrow=none;endFill=0;strokeColor=#64748B;strokeWidth=1.2;exitX=0;exitY=0.55;entryX=1;entryY=0.5;" edge="1" parent="1" source="student" target="reason">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="st2" value="" style="html=1;rounded=0;endArrow=none;endFill=0;strokeColor=#64748B;strokeWidth=1.2;exitX=0;exitY=0.55;entryX=1;entryY=0.5;" edge="1" parent="1" source="student" target="phone">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ext" value="&amp;lt;&amp;lt;extend&amp;gt;&amp;gt;" style="html=1;rounded=0;endArrow=open;endFill=0;strokeColor=#64748B;strokeWidth=1.2;exitX=0.5;exitY=0;entryX=0.5;entryY=1;dashed=1;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="upload" target="reason">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="pub" value="" style="html=1;rounded=0;endArrow=none;endFill=0;strokeColor=#64748B;strokeWidth=1.2;exitX=0.5;exitY=0;entryX=0.5;entryY=1;" edge="1" parent="1" source="visitor" target="public">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="title" value="PSSCM UPSI Attendance System" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=20;fontStyle=1;fontColor=#334155;" vertex="1" parent="1">
+          <mxGeometry x="290" y="58" width="660" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="authhead" value="Shared Account Functions" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=16;fontStyle=1;fontColor=#334155;" vertex="1" parent="1">
+          <mxGeometry x="480" y="92" width="280" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="adminhead" value="Administrator Functions" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=16;fontStyle=1;fontColor=#334155;" vertex="1" parent="1">
+          <mxGeometry x="195" y="310" width="255" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="studenthead" value="Student Functions" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=16;fontStyle=1;fontColor=#334155;" vertex="1" parent="1">
+          <mxGeometry x="780" y="310" width="255" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="publichead" value="Public Functions" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=16;fontStyle=1;fontColor=#334155;" vertex="1" parent="1">
+          <mxGeometry x="480" y="677" width="280" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="admin" value="Administrator" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fontSize=15;strokeColor=#334155;fontColor=#1e293b;" vertex="1" parent="1">
+          <mxGeometry x="37" y="206" width="58" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="student" value="Student" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fontSize=15;strokeColor=#334155;fontColor=#1e293b;" vertex="1" parent="1">
+          <mxGeometry x="1140" y="206" width="58" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="visitor" value="Visitor" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fontSize=15;strokeColor=#334155;fontColor=#1e293b;" vertex="1" parent="1">
+          <mxGeometry x="591" y="821" width="58" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="login" value="Login" style="ellipse;whiteSpace=wrap;html=1;fillColor=#F1F5F9;strokeColor=#64748B;fontSize=14;fontColor=#1E293B;" vertex="1" parent="1">
+          <mxGeometry x="485" y="121" width="270" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="recover" value="Recover Password" style="ellipse;whiteSpace=wrap;html=1;fillColor=#F1F5F9;strokeColor=#64748B;fontSize=14;fontColor=#1E293B;" vertex="1" parent="1">
+          <mxGeometry x="485" y="164" width="270" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="temp" value="Change Temporary Password&lt;br&gt;(when required)" style="ellipse;whiteSpace=wrap;html=1;fillColor=#F1F5F9;strokeColor=#64748B;fontSize=14;fontColor=#1E293B;" vertex="1" parent="1">
+          <mxGeometry x="485" y="207" width="270" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="profile" value="Manage Account Profile" style="ellipse;whiteSpace=wrap;html=1;fillColor=#F1F5F9;strokeColor=#64748B;fontSize=14;fontColor=#1E293B;" vertex="1" parent="1">
+          <mxGeometry x="485" y="250" width="270" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="intake" value="Manage Intakes" style="ellipse;whiteSpace=wrap;html=1;fillColor=#EFF6FF;strokeColor=#64748B;fontSize=14;fontColor=#1E293B;" vertex="1" parent="1">
+          <mxGeometry x="190" y="341" width="260" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="batch" value="Manage Batches" style="ellipse;whiteSpace=wrap;html=1;fillColor=#EFF6FF;strokeColor=#64748B;fontSize=14;fontColor=#1E293B;" vertex="1" parent="1">
+          <mxGeometry x="190" y="393" width="260" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="students" value="Manage Students" style="ellipse;whiteSpace=wrap;html=1;fillColor=#EFF6FF;strokeColor=#64748B;fontSize=14;fontColor=#1E293B;" vertex="1" parent="1">
+          <mxGeometry x="190" y="445" width="260" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="classes" value="Manage Training Classes" style="ellipse;whiteSpace=wrap;html=1;fillColor=#EFF6FF;strokeColor=#64748B;fontSize=14;fontColor=#1E293B;" vertex="1" parent="1">
+          <mxGeometry x="190" y="497" width="260" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="attendance" value="Mark Attendance" style="ellipse;whiteSpace=wrap;html=1;fillColor=#EFF6FF;strokeColor=#64748B;fontSize=14;fontColor=#1E293B;" vertex="1" parent="1">
+          <mxGeometry x="190" y="549" width="260" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="report" value="View Attendance Report" style="ellipse;whiteSpace=wrap;html=1;fillColor=#EFF6FF;strokeColor=#64748B;fontSize=14;fontColor=#1E293B;" vertex="1" parent="1">
+          <mxGeometry x="190" y="601" width="260" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="review" value="Review Absence Reasons" style="ellipse;whiteSpace=wrap;html=1;fillColor=#EFF6FF;strokeColor=#64748B;fontSize=14;fontColor=#1E293B;" vertex="1" parent="1">
+          <mxGeometry x="190" y="653" width="260" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="images" value="Manage Homepage Images" style="ellipse;whiteSpace=wrap;html=1;fillColor=#EFF6FF;strokeColor=#64748B;fontSize=14;fontColor=#1E293B;" vertex="1" parent="1">
+          <mxGeometry x="190" y="705" width="260" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="own" value="View Own Attendance" style="ellipse;whiteSpace=wrap;html=1;fillColor=#F0FDFA;strokeColor=#64748B;fontSize=14;fontColor=#1E293B;" vertex="1" parent="1">
+          <mxGeometry x="775" y="341" width="270" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="reason" value="Submit Absence Reason" style="ellipse;whiteSpace=wrap;html=1;fillColor=#F0FDFA;strokeColor=#64748B;fontSize=14;fontColor=#1E293B;" vertex="1" parent="1">
+          <mxGeometry x="775" y="429" width="270" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="upload" value="Upload Supporting Document" style="ellipse;whiteSpace=wrap;html=1;fillColor=#F0FDFA;strokeColor=#64748B;fontSize=14;fontColor=#1E293B;" vertex="1" parent="1">
+          <mxGeometry x="775" y="517" width="270" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="phone" value="Update Phone Number" style="ellipse;whiteSpace=wrap;html=1;fillColor=#F0FDFA;strokeColor=#64748B;fontSize=14;fontColor=#1E293B;" vertex="1" parent="1">
+          <mxGeometry x="775" y="605" width="270" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="public" value="View Public Pages" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFBEB;strokeColor=#64748B;fontSize=14;fontColor=#1E293B;" vertex="1" parent="1">
+          <mxGeometry x="485" y="707" width="270" height="42" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
