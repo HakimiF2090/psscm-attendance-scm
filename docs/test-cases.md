@@ -9,7 +9,7 @@
 | Draft version                  | v1.0.0                                                                   |
 | Requirement reference          | CI-REQ-001, SRS v1.0.0                                                   |
 | Application snapshot inspected | d78c6df354df0ee644d7565e8a8395cfe2e7d04c (main ZIP)                      |
-| Execution/review status        | Planned; not yet executed or approved                                    |
+| Execution/review status        | RUN-001 recorded; full verification and approval pending                 |
 
 ## Scope and execution rules
 
@@ -67,25 +67,64 @@ Update the scope once CR issues are formally approved. These are planned checks,
 | CR-003 | Performance issue or environment upgrade              | Record baseline and post-change comparable measurements or dependency compatibility checks; rerun affected regression tests and full CI.                        |
 | CR-004 | Rejected/deferred                                     | Check no unapproved implementation entered controlled branch; retain decision in the change log. Do not mark as implemented or feature-tested.                  |
 
-## Run record (complete after each execution)
+## Run record (RUN-001)
 
-| Field                                                | Actual value |
-| ---------------------------------------------------- | ------------ |
-| Run ID / date                                        |              |
-| Branch / commit SHA                                  |              |
-| PHP / Laravel / database / browser                   |              |
-| GitHub Actions run URL                               |              |
-| Test scope                                           |              |
-| Automated results (passed / failed / skipped)        |              |
-| Manual results (passed / failed / blocked / not run) |              |
-| Defect/CR references                                 |              |
-| QA reviewer and decision                             | Pending      |
+| Field | Actual value |
+|---|---|
+| Run ID / date | RUN-001 / 18 December 2026 |
+| Branch / commit SHA | develop / d14d4f1 (CI verification); feature/qa-baseline / b126fdd (QA local testing) |
+| PHP / Laravel / database / browser | CI: PHP 8.2, SQLite in-memory. LD-reported manual environment: PHP 8.2.12, Laravel 12.62.0, SQLite, Chrome. |
+| GitHub Actions run URL | https://github.com/HakimiF2090/psscm-attendance-scm/actions/runs/50201425848 |
+| Test scope | Automated unit and feature tests, public pages, authentication, access control, intake, batch, student, class, attendance, reports, password validation and student profile management |
+| Automated results (passed / failed / skipped) | 22 / 0 / 0 |
+| Assertions | 111 |
+| Automated test execution time | 0.57 seconds |
+| Pipeline status | Success (28 seconds) |
+| Manual results (passed / failed / blocked / not run) | 22 / 0 / 0 / 0 within the 22 listed manual scenarios, including 21 LD-reported passes |
+| Defect/CR references | None identified in the recorded scenarios |
+| QA reviewer and decision | Nurain Batrissya binti Yahya / Recorded checks passed; baseline approval subject to completion of outstanding verification |
+
+### Manual test log (RUN-001)
+
+| ID | Test | Expected result | Status |
+|---|---|---|---|
+| MT-01 | Open Home, About and Credit pages as a guest | Pages load | Pass |
+| MT-02 | Log in as admin with the correct password | Admin dashboard opens | Pass |
+| MT-03 | Log in as admin with a wrong password | Error message, no login | Pass |
+| MT-04 | Open /admin/dashboard as a guest | Redirected to the login page | Pass |
+| MT-05 | Add a duplicate intake (2026 Sesi 1) | Rejected: "This intake already exists." | Pass |
+| MT-06 | Add a new intake (2027 Sesi 2) | Intake added | Pass |
+| MT-07 | Add batch 40 linked to 2027 Sesi 2 | Batch added | Pass |
+| MT-08 | Add a student with a new email | Student and login account created | Pass |
+| MT-09 | Add a class for today with batch 40 | Class added | Pass |
+| MT-10 | Mark attendance for the new class | "Attendance saved successfully" | Pass |
+| MT-11 | Generate the report for 2027 Sesi 1, Batch 38 | Attendance percentages shown | Pass |
+| MT-12 | Change password to a weak password (abc) | Rejected | Pass |
+| MT-13 | Log in as student_3 | Student dashboard opens | Pass |
+| MT-14 | Open /admin/dashboard as a student | Redirected to the student dashboard | Pass |
+| MT-15 | Student updates own phone number | "Phone number updated successfully" | Pass |
+| MT-16 | Set a new password with a trailing space, log out, log in with the same password | Login succeeds | Pass |
+| MT-17 | Log out | Returned to the login page with "Logged out successfully" | Pass |
+| MT-18 | Request a temporary password for an account that does not exist | "User account not found" | Pass |
+| MT-19 | Admin opens the absence reasons list | Submitted reasons are listed | Pass |
+| MT-20 | Admin edits a student's phone number | "Student updated successfully" | Pass |
+| MT-21 | Admin deletes the test class | "Class deleted successfully" | Pass |
+| MT-22 | Student submits an absence reason for a class | Reason submitted successfully | Pass |
+
+### Verification notes
+
+The automated verification on develop (d14d4f1) completed successfully with 22 passed tests and 111 assertions.
+
+The manual test log incorporates the 21 passing results supplied by the Lead Developer (MT-01–MT-15 and MT-17–MT-22) and the MT-16 verification performed by the QA Lead on b126fdd. The exact commit for the LD-reported manual results was not provided in the supplied run record and should be confirmed before baseline approval.
+
+A comparison between commits b126fdd and d14d4f1 showed documentation-only changes, with no changes to application source code or automated tests. Confirm the final SRS acceptance criteria before baseline approval.
+
+These results apply to the recorded testing scope and do not constitute verification of every scenario in the full test case catalogue.
+
+### Evidence
+
+- GitHub Actions QA CI Run #15: https://github.com/HakimiF2090/psscm-attendance-scm/actions/runs/50201425848
+- Automated test execution logs in Run #15.
+- Manual testing evidence: retain the LD's run record and QA's local screenshots; attach or link the actual evidence in the report and CSA record.
 
 For each test record the test ID, actual outcome, status, evidence link and issue/CR reference if applicable. Attach actual workflow logs and screenshots to the group report and link the final evidence in the CSA report. Do not mark the release verified while mandatory tests or requirement ambiguities remain unresolved.
-
-## Static review observations (verify before reporting as defects)
-
-- The submitted SRS says NFR-05: “The attendance report shall load within one batch.” It identifies no measurable latency threshold, workload, or measurement environment. Ask PM to clarify before approving a performance result.
-- The SRS approval date is 10/12/2027, while the assignment document states submission date 11/12/2026. Ask the PM to verify the intended date.
-- Student profile records are linked to login accounts by email; AuthController changes only the User email. Verify TC-019 with a real linked student.
-- StudentReasonController moves uploaded files into a public path. Verify authorization and access in TC-030 using dummy files only.
