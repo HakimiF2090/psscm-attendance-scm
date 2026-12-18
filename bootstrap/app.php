@@ -11,7 +11,11 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
-        //
+        // CR-001: jangan buang ruang pada kata laluan baru, supaya sama dengan yang ditaip semasa log masuk.
+        $middleware->trimStrings(except: [
+            'new_password',
+            'confirm_password',
+        ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         //
