@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use App\Models\Attendance;
 use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Support\Facades\DB;
 
@@ -74,39 +75,33 @@ class AttendanceReportController extends Controller
 
             $total_classes = $classes->count();
 
-            $attendanceRows = collect();
+            $attendanceCounts = collect();
 
+            // CR-003: kira terus dalam database, satu baris bagi setiap pelajar.
             if ($students->isNotEmpty() && $classes->isNotEmpty()) {
-                $attendanceRows = DB::table('attendance')
+                $attendanceCounts = Attendance::query()
                     ->whereIn('class_id', $classes)
                     ->whereIn('student_id', $students->pluck('id'))
-                    ->select('class_id', 'student_id', 'status')
+                    ->groupBy('student_id')
+                    ->select('student_id')
+                    ->selectRaw("SUM(CASE WHEN status = 'Hadir' THEN 1 ELSE 0 END) as hadir")
+                    ->selectRaw("SUM(CASE WHEN status = 'Bersebab' THEN 1 ELSE 0 END) as bersebab")
+                    ->selectRaw("SUM(CASE WHEN status = 'Tidak Hadir' THEN 1 ELSE 0 END) as tidak_hadir")
+                    ->toBase()
                     ->get()
-                    ->keyBy(function ($row) {
-                        return $row->class_id . '-' . $row->student_id;
-                    });
+                    ->keyBy('student_id');
             }
 
             foreach ($students as $student) {
-                $hadir = 0;
-                $tidak_hadir = 0;
-                $bersebab = 0;
+                $counts = $attendanceCounts->get($student->id);
 
-                foreach ($classes as $class_id) {
-                    $row = $attendanceRows->get($class_id . '-' . $student->id);
-                    $status = $row->status ?? null;
+                $hadir = (int) ($counts->hadir ?? 0);
+                $bersebab = (int) ($counts->bersebab ?? 0);
+                $tidak_hadir = (int) ($counts->tidak_hadir ?? 0);
 
-                    if ($status === 'Hadir') {
-                        $hadir++;
-                        $overall_hadir++;
-                    } elseif ($status === 'Tidak Hadir') {
-                        $tidak_hadir++;
-                        $overall_tidak_hadir++;
-                    } elseif ($status === 'Bersebab') {
-                        $bersebab++;
-                        $overall_bersebab++;
-                    }
-                }
+                $overall_hadir += $hadir;
+                $overall_bersebab += $bersebab;
+                $overall_tidak_hadir += $tidak_hadir;
 
                 $total_marked = $hadir + $bersebab + $tidak_hadir;
 
