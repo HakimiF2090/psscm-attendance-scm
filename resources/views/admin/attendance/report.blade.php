@@ -422,6 +422,11 @@
         @if ($students->isNotEmpty())
             <br>
 
+            <a href="{{ route('admin.attendance.report', ['intake_id' => $selected_intake_id, 'batch_id' => $selected_batch_id, 'submit' => 1, 'export' => 'pdf']) }}" class="btn-primary">
+                Export PDF
+            </a>
+            <br><br>
+
             <div class="table-wrapper">
                 <table class="responsive-table">
                     <tr>

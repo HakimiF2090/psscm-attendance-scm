@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Support\Facades\DB;
 
 class AttendanceReportController extends Controller
@@ -132,6 +133,22 @@ class AttendanceReportController extends Controller
         $hadir_offset = 0;
         $bersebab_offset = -$overall_hadir_percent;
         $tidak_offset = -($overall_hadir_percent + $overall_bersebab_percent);
+
+        // CR-002: muat turun laporan sebagai PDF.
+        if ($request->input('export') === 'pdf' && $students->isNotEmpty()) {
+            $intake = $intakes->firstWhere('id', (int) $selected_intake_id);
+
+            return Pdf::loadView('admin.attendance.report-pdf', compact(
+                'intake',
+                'batch_name',
+                'students',
+                'attendance_map',
+                'total_classes',
+                'overall_hadir_percent',
+                'overall_bersebab_percent',
+                'overall_tidak_hadir_percent'
+            ))->download('laporan-kehadiran-batch-' . $batch_name . '.pdf');
+        }
 
         return view('admin.attendance.report', compact(
             'intakes',
